@@ -109,7 +109,7 @@
           <span class="card-cat">${p.line}</span>
           <h3>${p.name}</h3>
           <p class="short">${p.short}</p>
-          <div class="card-rating"><span class="stars">${stars(p.rating)}</span> ${p.rating} · ${p.reviews} تقييم</div>
+          
           <div class="price-row">
             <span class="price">${money(p.price)}</span>
             ${p.oldPrice ? `<span class="old">${money(p.oldPrice)}</span>` : ""}
@@ -234,7 +234,7 @@
         <div class="pd-info">
           <span class="card-cat">${p.line}</span>
           <h2>${p.name}</h2>
-          <div class="card-rating"><span class="stars">${stars(p.rating)}</span> ${p.rating} · ${p.reviews} تقييم</div>
+          
           <div class="price-row"><span class="price">${money(p.price)}</span>${p.oldPrice ? `<span class="old">${money(p.oldPrice)}</span>` : ""}</div>
           <p class="desc">${p.desc}</p>
           <div class="pd-colors" id="pdColors">
