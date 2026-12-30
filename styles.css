@@ -13,8 +13,9 @@
   --radius:18px;
   --shadow:0 18px 45px rgba(11,28,44,.12);
   --shadow-sm:0 6px 18px rgba(11,28,44,.08);
-  --head:"Cormorant Garamond","Tajawal",serif;
+  --head:"Tajawal","Segoe UI",system-ui,sans-serif;
   --body:"Tajawal","Segoe UI",system-ui,sans-serif;
+  --orange-soft:#F0A27E;
 }
 *{box-sizing:border-box}
 [hidden]{display:none!important}
@@ -41,7 +42,7 @@ p{margin:0}
 .site-header{position:sticky;top:0;z-index:60;background:rgba(244,241,234,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .header-inner{display:flex;align-items:center;gap:26px;height:76px}
 .brand{display:flex;flex-direction:column;line-height:1}
-.brand-mark{font-family:var(--head);font-size:27px;font-weight:700;letter-spacing:.22em;color:var(--navy)}
+.brand-mark{font-family:var(--head);font-size:25px;font-weight:800;letter-spacing:.24em;color:var(--navy)}
 .brand-sub{font-size:10.5px;letter-spacing:.18em;color:var(--muted);margin-top:5px}
 .nav{display:flex;gap:26px;margin-inline-start:auto;font-size:14.5px;font-weight:500}
 .nav a{position:relative;padding:6px 0;color:#22303c}
@@ -64,8 +65,6 @@ p{margin:0}
 .hero{background:var(--navy);color:var(--off);position:relative;overflow:hidden}
 .hero::before{content:"";position:absolute;inset-inline-start:-10%;top:-30%;width:60%;height:160%;background:radial-gradient(circle at 50% 40%,rgba(226,98,44,.18),transparent 62%)}
 .hero-inner{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center;padding:74px 0 82px;position:relative}
-.eyebrow{font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:var(--orange);margin-bottom:14px;font-weight:700}
-.eyebrow.light{color:#F0A27E}
 .hero h1{font-size:clamp(38px,5vw,64px);font-weight:800;letter-spacing:-.5px}
 .hero h1 em{font-style:normal;color:#F0A27E;display:inline-block}
 .lead{color:rgba(244,241,234,.76);max-width:44ch;margin-top:20px;font-size:17px;font-weight:300}
@@ -134,8 +133,6 @@ section{scroll-margin-top:90px}
 .card-cat{font-size:11.5px;letter-spacing:.14em;color:var(--muted);text-transform:uppercase}
 .card h3{font-size:18px}
 .card .short{font-size:13px;color:var(--muted);min-height:40px}
-.card-rating{display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--muted)}
-.card-rating .stars{color:var(--orange);letter-spacing:1px;font-size:12px}
 .price-row{display:flex;align-items:baseline;gap:9px;margin-top:auto;padding-top:8px}
 .price{font-size:19px;font-weight:800;color:var(--navy)}
 .price small{font-size:12px;font-weight:500;color:var(--muted)}
@@ -164,7 +161,6 @@ section{scroll-margin-top:90px}
 .reviews{padding:80px 0;background:var(--off)}
 .review-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
 .review{background:#fff;border:1px solid rgba(11,28,44,.07);border-radius:var(--radius);padding:26px;margin:0;display:flex;flex-direction:column;gap:14px}
-.review .stars{color:var(--orange);letter-spacing:2px}
 .review blockquote{margin:0;font-size:15px;line-height:1.85;color:#26333f}
 .review figcaption{font-size:12.5px;color:var(--muted);margin-top:auto}
 
@@ -188,7 +184,6 @@ section{scroll-margin-top:90px}
 .cta-band h2{font-size:clamp(24px,3vw,34px);margin-bottom:8px}
 .cta-band p{color:rgba(255,255,255,.9);font-size:15px;max-width:46ch}
 .cta-actions{display:flex;gap:12px;flex-wrap:wrap}
-.cta-band .eyebrow{color:rgba(255,255,255,.75)}
 
 /* ---------- footer ---------- */
 .site-footer{background:var(--navy-2);color:rgba(244,241,234,.72);padding:56px 0 0;font-size:14px}
@@ -464,7 +459,6 @@ body{background:var(--off);color:var(--navy)}
 .site-footer{background:var(--navy-2)}
 .faq-list details[open]{border-color:rgba(255,107,26,.5)}
 .faq-list summary::after{color:var(--orange)}
-.review .stars,.card-rating .stars{color:var(--orange)}
 .price{color:var(--navy)}
 .btn-primary{background:var(--orange)}
 .btn-primary:hover{background:var(--orange-dk)}
@@ -497,3 +491,11 @@ body{background:var(--off);color:var(--navy)}
   .hero-stats span{font-size:11px}
   .btn-buy{padding:8px 14px;font-size:12.5px}
 }
+
+/* the one animation on the page: the hero arrives */
+@keyframes heroIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.hero-inner>*{animation:heroIn .75s cubic-bezier(.22,1,.36,1) both}
+.hero-inner>*:nth-child(2){animation-delay:.06s}
+.hero-inner>*:nth-child(3){animation-delay:.12s}
+.hero-inner>*:nth-child(4){animation-delay:.18s}
+@media(prefers-reduced-motion:reduce){.hero-inner>*{animation:none}}
